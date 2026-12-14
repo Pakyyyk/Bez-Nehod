@@ -60,6 +60,8 @@ export default function TeoriePage() {
         <TheoryQuestionCard
           questionText={currentQuestion.question}
           mediaLabel={currentQuestion.mediaLabel}
+          image={currentQuestion.image}
+          imageAlt={currentQuestion.imageAlt}
         />
 
         {(isAnswered || showHint) && (
