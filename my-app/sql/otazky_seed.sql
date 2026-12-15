@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS odpovedi (
   CONSTRAINT fk_odpovedi_otazka FOREIGN KEY (otazka_id) REFERENCES otazky (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Kategorie (odpovídá poli `category` v questionsData.js + mapování na okruhy MDČR)
+-- Kategorie
 INSERT INTO kategorie (id, klic, nazev, mdcr_okruh) VALUES
   (1, 'krizovatky', 'Křižovatky', 'Dopravní situace'),
   (2, 'znacky', 'Dopravní značky', 'Dopravní značky'),
@@ -46,7 +46,7 @@ INSERT INTO kategorie (id, klic, nazev, mdcr_okruh) VALUES
   (4, 'bezpecna_jizda', 'Zásady bezpečné jízdy', 'Zásady bezpečné jízdy'),
   (5, 'technika_doklady', 'Technika vozidla a doklady', 'Předpisy o podmínkách provozu vozidel');
 
--- Otázky (všechny mají přiřazenou cestu k obrázku v /images/theory/)
+-- Otázky 
 INSERT INTO otazky (id, mdcr_code, kategorie_id, typ, body, otazka, media_label, obrazek, obrazek_alt, napoveda) VALUES
   (1, NULL, 1, 'image', 3, 'Které vozidlo projede touto neřízenou křižovatkou bez dopravních značek jako první?', 'Křižovatka rovnocenných silnic – červené auto přijíždí zprava', '/images/theory/krizovatka-prednost-zprava.jpg', 'Křižovatka dvou rovnocenných silnic bez značek a semaforů: zprava přijíždí červený osobní automobil, zleva jiné vozidlo.', 'Na křižovatce nerozlišené dopravními značkami platí přednost zprava.'),
   (2, NULL, 3, 'image', 1, 'Jaká je nejvyšší dovolená rychlost osobního automobilu v obci, není-li značkou stanoveno jinak?', 'Dopravní značka IS 12a – Obec', '/images/theory/znacka-obec-is12a.jpg', 'Dopravní značka IS 12a označující začátek obce s nápisem a siluetou zástavby.', 'Základní rychlostní limit v obci je stejný pro osobní auta i motocykly.'),
@@ -64,7 +64,7 @@ INSERT INTO otazky (id, mdcr_code, kategorie_id, typ, body, otazka, media_label,
   (14, NULL, 3, 'image', 2, 'Na dálničním portálu nad tebou svítí proměnná značka z obrázku. Jak se zachováš?', 'Proměnné dopravní značení nad dálnicí – rychlost omezena na 80 km/h', '/images/theory/dalnice-promenna-znacka-80.jpg', 'Portál nad dálnicí se třemi pruhy, nad středním pruhem svítí elektronická značka s číslem 80 v červeném kruhu, nad krajními pruhy svítí zelené šipky.', 'Proměnné dopravní značky mají stejnou závaznost jako ty pevné – zobrazený limit je aktuálně platnou nejvyšší dovolenou rychlostí.'),
   (15, NULL, 4, 'image', 2, 'Tvé vozidlo má poruchu mimo obec a stojíš na krajnici. V jaké vzdálenosti před vozidlem musíš umístit výstražný trojúhelník podle obrázku?', 'Odstavené vozidlo mimo obec s výstražným trojúhelníkem na krajnici', '/images/theory/vystrazny-trojuhelnik-mimo-obec.jpg', 'Pohled na silnici mimo obec: osobní automobil s rozsvícenými výstražnými světly stojí na krajnici, za ním je na vozovce vyznačena vzdálenost 100 metrů ke stojícímu výstražnému trojúhelníku.', 'Mimo obec se výstražný trojúhelník umisťuje nejméně 100 metrů před vozidlem, v obci stačí nejméně 50 metrů.');
 
--- Odpovědi (otazka_id, klic odpovídá `answers[].id` v questionsData.js; je_spravna=1 == correctAnswerId)
+
 INSERT INTO odpovedi (otazka_id, klic, poradi, text, je_spravna) VALUES
   (1, 'a', 1, 'Vozidlo přijíždějící zprava', 1),
   (1, 'b', 2, 'Vozidlo jedoucí rovně bez ohledu na směr', 0),
