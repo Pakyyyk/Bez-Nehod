@@ -15,7 +15,7 @@ export default function TheoryQuestionCard({
     <div className="w-full max-w-4xl mx-auto flex flex-col items-center gap-6">
       <div className="relative w-full aspect-[16/9] max-h-[360px] rounded-2xl border border-glass-border bg-glass shadow-glass backdrop-blur-xl overflow-hidden flex items-center justify-center p-6">
         {showImage ? (
-          // Otázka 2.2 (s obrázkem) – skutečný asset; při chybějícím souboru spadne zpět na placeholder níže.
+          //při chybějícím souboru spadne zpět na placeholder níže.
           <img
             src={image}
             alt={imageAlt || mediaLabel}
